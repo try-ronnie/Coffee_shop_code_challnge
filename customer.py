@@ -1,53 +1,50 @@
 # customer.py
-from typing import List
-from order import Order
-from coffee import Coffee
+
+from order import Order  # safe to import here (Order imports Customer only inside setters)
 
 class Customer:
     _all = []
 
-    def __init__(self, name: str):
+    def __init__(self, name):
         self.name = name
         Customer._all.append(self)
+
     @property
     def name(self):
         return self._name
 
     @name.setter
-    def name(self, val):
-        if not isinstance(val, str):
+    def name(self, value):
+        if not isinstance(value, str):
             raise TypeError("name must be a string")
-        val = val.strip()
-        if not (1 <= len(val) <= 15):
-            raise ValueError("name must be 1-15 characters")
-        self._name = val
-    def orders(self) -> List[Order]:
-        return [o for o in Order.all() if o.customer is self]
-    def coffees(self) -> List[Coffee]:
-        coffees = []
-        for o in self.orders():
-            if o.coffee not in coffees:
-                coffees.append(o.coffee)
-        return coffees
+        value = value.strip()
+        if not (1 <= len(value) <= 15):
+            raise ValueError("name must be 1–15 characters long")
+        self._name = value
 
-    def create_order(self, coffee: Coffee, price: float) -> Order:
-        # Validate coffee is Coffee instance (Order will validate too)
+    def orders(self):
+        return [o for o in Order.all() if o.customer is self]
+
+    def coffees(self):
+        result = []
+        for o in self.orders():
+            if o.coffee not in result:
+                result.append(o.coffee)
+        return result
+
+    def create_order(self, coffee, price):
         return Order(self, coffee, price)
 
     @classmethod
-    def most_aficionado(cls, coffee: Coffee):
-        # sum spending per customer for the given coffee, return top customer or None
-        if not isinstance(coffee, Coffee):
-            raise TypeError("coffee must be a Coffee instance")
+    def most_aficionado(cls, coffee):
+        # build totals
         totals = {}
         for o in Order.all():
             if o.coffee is coffee:
-                totals.setdefault(o.customer, 0)
-                totals[o.customer] += o.price
+                totals[o.customer] = totals.get(o.customer, 0) + o.price
         if not totals:
             return None
-        # return customer with max total
-        return max(totals.items(), key=lambda kv: kv[1])[0]
+        return max(totals.items(), key=lambda pair: pair[1])[0]
 
     @classmethod
     def all(cls):
