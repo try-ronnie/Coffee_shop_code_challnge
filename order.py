@@ -49,3 +49,7 @@ class Order:
         if not (1.0 <= val <= 10.0):
             raise ValueError("price must be between 1.0 and 10.0")
         self._price = val
+
+    @classmethod
+    def all(cls):
+        return list(cls._all)
