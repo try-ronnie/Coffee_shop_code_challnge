@@ -33,3 +33,16 @@ class Coffee:
             if o.customer not in uniq:
                 uniq.append(o.customer)
         return uniq
+    
+    def num_orders(self) -> int:
+        return len(self.orders())
+
+    def average_price(self):
+        orders = self.orders()
+        if not orders:
+            return 0.0
+        return sum(o.price for o in orders) / len(orders)
+
+    @classmethod
+    def all(cls):
+        return list(cls._all)
