@@ -23,3 +23,13 @@ class Customer:
         self._name = val
     def orders(self) -> List[Order]:
         return [o for o in Order.all() if o.customer is self]
+    def coffees(self) -> List[Coffee]:
+        coffees = []
+        for o in self.orders():
+            if o.coffee not in coffees:
+                coffees.append(o.coffee)
+        return coffees
+
+    def create_order(self, coffee: Coffee, price: float) -> Order:
+        # Validate coffee is Coffee instance (Order will validate too)
+        return Order(self, coffee, price)
