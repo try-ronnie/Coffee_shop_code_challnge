@@ -24,3 +24,12 @@ class Coffee:
         if len(val) < 3:
             raise ValueError("coffee name must be at least 3 characters")
         self._name = val
+    def orders(self) -> List[Order]:
+        return [o for o in Order.all() if o.coffee is self]
+
+    def customers(self) -> List[Customer]:
+        uniq = []
+        for o in self.orders():
+            if o.customer not in uniq:
+                uniq.append(o.customer)
+        return uniq
