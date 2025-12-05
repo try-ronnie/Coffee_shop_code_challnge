@@ -21,3 +21,5 @@ class Customer:
         if not (1 <= len(val) <= 15):
             raise ValueError("name must be 1-15 characters")
         self._name = val
+    def orders(self) -> List[Order]:
+        return [o for o in Order.all() if o.customer is self]
