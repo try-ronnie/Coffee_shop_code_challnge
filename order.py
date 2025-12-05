@@ -14,3 +14,14 @@ class Order:
         self.coffee = coffee
         self.price = price
         Order._all.append(self)
+
+    @property
+    def customer(self):
+        return self._customer
+
+    @customer.setter
+    def customer(self, val):
+        from customer import Customer
+        if not isinstance(val, Customer):
+            raise TypeError("customer must be a Customer instance")
+        self._customer = val
