@@ -36,3 +36,16 @@ class Order:
         if not isinstance(val, Coffee):
             raise TypeError("coffee must be a Coffee instance")
         self._coffee = val
+
+    @property
+    def price(self):
+        return self._price
+
+    @price.setter
+    def price(self, val):
+        if not isinstance(val, (int, float)):
+            raise TypeError("price must be a number")
+        val = float(val)
+        if not (1.0 <= val <= 10.0):
+            raise ValueError("price must be between 1.0 and 10.0")
+        self._price = val
