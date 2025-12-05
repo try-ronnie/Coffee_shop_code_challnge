@@ -25,3 +25,14 @@ class Order:
         if not isinstance(val, Customer):
             raise TypeError("customer must be a Customer instance")
         self._customer = val
+
+    @property
+    def coffee(self):
+        return self._coffee
+
+    @coffee.setter
+    def coffee(self, val):
+        from coffee import Coffee
+        if not isinstance(val, Coffee):
+            raise TypeError("coffee must be a Coffee instance")
+        self._coffee = val
