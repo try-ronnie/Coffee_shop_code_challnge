@@ -33,3 +33,22 @@ class Customer:
     def create_order(self, coffee: Coffee, price: float) -> Order:
         # Validate coffee is Coffee instance (Order will validate too)
         return Order(self, coffee, price)
+
+    @classmethod
+    def most_aficionado(cls, coffee: Coffee):
+        # sum spending per customer for the given coffee, return top customer or None
+        if not isinstance(coffee, Coffee):
+            raise TypeError("coffee must be a Coffee instance")
+        totals = {}
+        for o in Order.all():
+            if o.coffee is coffee:
+                totals.setdefault(o.customer, 0)
+                totals[o.customer] += o.price
+        if not totals:
+            return None
+        # return customer with max total
+        return max(totals.items(), key=lambda kv: kv[1])[0]
+
+    @classmethod
+    def all(cls):
+        return list(cls._all)
